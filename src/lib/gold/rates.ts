@@ -16,6 +16,8 @@ export type GoldRate = {
   /** When this server last fetched it successfully (ISO). */
   fetchedAt: string | null;
   refreshSeconds: number;
+  /** Local market premium added on top of the international price, when the shop sets one. */
+  premiumPercent?: number | null;
   rows: GoldRateRow[];
 };
 

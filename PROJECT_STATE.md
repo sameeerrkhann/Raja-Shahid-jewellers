@@ -257,6 +257,15 @@ Definition work can proceed with named assumptions. Authentic catalogue/imagery 
 
 > Every agent MUST add a new entry below for each task. Do not erase previous entries. If blocked, still log the blocker.
 
+### 2026-11-28 — Claude (Saad's session) — Gold rate: local premium setting (S-31)
+
+- **Finding:** GoldPriceZ gives the international price converted at the bank dollar rate (24K about PKR 377,907/tola on 28 Nov). Pakistan's bazaar rate that day was PKR 398,500 (Google) and PKR 400,000 sell / 397,000 buy at Gold Bank, about 5.4–5.9% higher.
+- **Reference checked:** houseofgoldbank.com/live-gold-rates uses no third-party API. Its page calls its own WordPress `admin-ajax.php`, which returns rates staff enter per day (buy/sell per karat, `rate_date`, older dates for karats not updated). Not used as a source here (private backend, not offered as a feed).
+- **Change (Saad chose international + premium):** new `GOLD_RATE_PREMIUM_PERCENT` (0–25, shop-set, default none). The live 24K price is multiplied by it and the other karats follow. With a premium the status reads "Live estimate" and the note says it is the international price plus the shop's premium. Without one, nothing changes.
+- **Files:** `src/lib/gold/rates.ts` (premiumPercent), `src/lib/server/gold-rate.ts`, `src/components/gold/gold-rates.tsx`, `.env.example`, `tests/gold-rates.spec.ts` (+1 test).
+- **Tests:** tsc, eslint, build PASS; gold + homepage specs 29/29 PASS.
+- **Next:** the shop should confirm the premium it wants (it drifts day to day); a shop-entered daily rate remains the exact option once an admin screen is approved.
+
 ### 2026-11-28 — Claude (Saad's session) — Hero frames AI-upscaled (S-30)
 
 - **Request:** sharper hero film, free route first (no Flow credits).
@@ -773,7 +782,7 @@ No customer requirement or journey is missing from the Phase 01 baseline. Remain
 
 ### Active snapshot — Phase 04 verified / STOP before Phase 05
 
-- **Latest (2026-11-28, S-30):** hero frames AI-upscaled (see S-30); S-29 scroll blur fix before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
+- **Latest (2026-11-28, S-31):** gold rate local premium setting (see S-31); S-30 hero upscale before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
 
 - **Last agent:** Codex, sole writer after user confirmation; internal review/QA only, no delegation or independent review.
 - **Completed scope:** Phase04 customer-facing Design Vault.118 publishable files;11 original image-backed SAMPLE designs,14 unpublished drafts; /designs, /collections,4 collection slugs and five read-only API route families. No full product/quotation/admin/AI/voice/gold backend. Preserve all Phase02/03 functionality and prior logs/assets.

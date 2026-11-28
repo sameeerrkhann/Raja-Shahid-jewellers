@@ -19,7 +19,15 @@ const settings = () => ({
   key: process.env.GOLD_RATE_API_KEY?.trim() || "",
   refresh: number(process.env.GOLD_RATE_REFRESH_SECONDS, 900),
   stale: number(process.env.GOLD_RATE_STALE_SECONDS, 3600),
+  premium: premiumPercent(process.env.GOLD_RATE_PREMIUM_PERCENT),
 });
+
+/* Pakistan's bazaar (Sarafa) rate runs above the international price converted at the bank dollar rate,
+   usually by a few percent. The shop sets that premium; we never guess one. Accepts 0 to 25. */
+function premiumPercent(value: string | undefined) {
+  const n = Number(value);
+  return value?.trim() && Number.isFinite(n) && n > 0 && n <= 25 ? n : 0;
+}
 
 /** Pulls a 24K PKR per-gram price out of the GoldPriceZ payload (which may arrive as a JSON string). */
 export function parseGoldPriceZ(payload: unknown): { perGram24: number; observedAt: string | null } | null {
@@ -45,7 +53,7 @@ async function refresh(url: string, key: string) {
 }
 
 export async function getGoldRate(): Promise<GoldRate> {
-  const { mode, url, key, refresh: refreshSeconds, stale } = settings();
+  const { mode, url, key, refresh: refreshSeconds, stale, premium } = settings();
   const base = { currency: "PKR" as const, refreshSeconds };
   if (mode === "sample") {
     return { ...base, status: "sample", note: "Illustrative sample figures for layout review. Not a live or current market rate.", source: null, observedAt: null, fetchedAt: null, rows: rowsFrom24k(30000) };
@@ -59,6 +67,9 @@ export async function getGoldRate(): Promise<GoldRate> {
   }
   if (!cache) return { ...base, status: "unavailable", note: "Gold rates are unavailable right now. Please check again shortly.", source: SOURCE, observedAt: null, fetchedAt: null, rows: [] };
   const fresh = (Date.now() - cache.fetchedAt) / 1000 <= stale;
-  return { ...base, status: fresh ? "live" : "stale", note: fresh ? "International gold price converted to PKR. Shop rates may differ." : "This rate may be out of date: the source has not answered recently.",
-    source: SOURCE, observedAt: cache.observedAt, fetchedAt: new Date(cache.fetchedAt).toISOString(), rows: rowsFrom24k(cache.perGram24) };
+  const liveNote = premium
+    ? `Estimated Pakistan market rate: the international gold price in PKR plus a ${premium}% local premium set by the shop. The rate at purchase may differ.`
+    : "International gold price converted to PKR. Shop rates may differ.";
+  return { ...base, status: fresh ? "live" : "stale", note: fresh ? liveNote : "This rate may be out of date: the source has not answered recently.", premiumPercent: premium || null,
+    source: SOURCE, observedAt: cache.observedAt, fetchedAt: new Date(cache.fetchedAt).toISOString(), rows: rowsFrom24k(cache.perGram24 * (1 + premium / 100)) };
 }

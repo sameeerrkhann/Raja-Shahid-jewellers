@@ -10,8 +10,8 @@ const purityText = (karat: Karat) => `${((karat / 24) * 100).toFixed(1)}% gold`;
 type Unit = "perTola" | "perTenGram" | "perGram";
 const units: { key: Unit; label: string; short: string }[] = [{ key: "perTola", label: "Per tola", short: "Tola" }, { key: "perTenGram", label: "Per 10 grams", short: "10 g" }, { key: "perGram", label: "Per gram", short: "Gram" }];
 
-function Status({ status }: { status: GoldRateStatus | null }) {
-  return <span className="gold-rates__status"><i aria-hidden="true" />{status ? statusText[status] : "Checking the rate…"}</span>;
+function Status({ status, estimate }: { status: GoldRateStatus | null; estimate?: boolean }) {
+  return <span className="gold-rates__status"><i aria-hidden="true" />{status === "live" && estimate ? "Live estimate" : status ? statusText[status] : "Checking the rate…"}</span>;
 }
 
 function Updated({ rate }: { rate: GoldRate }) {
@@ -33,7 +33,7 @@ export function GoldRates({ initial = null, variant = "full" }: { initial?: Gold
   const shown = variant === "compact" ? rows.filter((row) => row.karat >= 22) : rows;
   const columns = variant === "compact" ? units.filter((entry) => entry.key !== "perTenGram") : units;
   return <div className={`gold-rates gold-rates--${variant}`} data-status={status ?? "loading"} data-unit={unit} aria-live="polite">
-    <div className="gold-rates__head"><Status status={status} />{rate && <Updated rate={rate} />}</div>
+    <div className="gold-rates__head"><Status status={status} estimate={Boolean(rate?.premiumPercent)} />{rate && <Updated rate={rate} />}</div>
     {shown.length > 0 ? <>
       {variant === "full" && <div className="gold-units" role="group" aria-label="Show price per">{units.map((entry) => <button key={entry.key} type="button" aria-pressed={unit === entry.key} onClick={() => setUnit(entry.key)}>{entry.short}</button>)}</div>}
       <table className="gold-rates__table">
@@ -53,7 +53,7 @@ export function GoldFeature({ initial = null }: { initial?: GoldRate | null }) {
   const { rate, status } = useGoldRate(initial);
   const r24 = rate?.rows.find((row) => row.karat === 24), r22 = rate?.rows.find((row) => row.karat === 22);
   return <aside className="gold-feature" data-status={status ?? "loading"} aria-label="Today's headline gold rate">
-    <Status status={status} />
+    <Status status={status} estimate={Boolean(rate?.premiumPercent)} />
     {r24 && r22 ? <>
       <p className="gold-feature__label">24K gold, per tola</p>
       <p className="gold-feature__value">{formatPkr(r24.perTola)}</p>

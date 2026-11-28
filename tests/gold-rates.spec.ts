@@ -8,6 +8,17 @@ const live = (perGram24: number, status: "live" | "stale" = "live") => {
 };
 const mockRate = (page: Page, body: unknown, status = 200) => page.route("**/api/gold-rate", (route) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) }));
 
+test("gold rates: a shop premium is labelled as an estimate", async ({ page }) => {
+  const body = live(36000 * 1.05);
+  Object.assign(body.data, { premiumPercent: 5, note: "Estimated Pakistan market rate: the international gold price in PKR plus a 5% local premium set by the shop. The rate at purchase may differ." });
+  await mockRate(page, body);
+  await page.goto("/gold-rates");
+  await expect(page.locator(".gold-rates .gold-rates__status")).toHaveText("Live estimate");
+  await expect(page.locator(".gold-feature .gold-rates__status")).toHaveText("Live estimate");
+  await expect(page.getByText(/plus a 5% local premium set by the shop/)).toBeVisible();
+  await expect(page.locator(".gold-rates tbody tr").first()).toContainText("PKR 440,892");
+});
+
 test("gold-rate API never invents a rate when no source is configured", async ({ request }) => {
   const response = await request.get("/api/gold-rate");
   expect(response.headers()["cache-control"]).toContain("no-store");
