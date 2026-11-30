@@ -257,10 +257,17 @@ Definition work can proceed with named assumptions. Authentic catalogue/imagery 
 
 > Every agent MUST add a new entry below for each task. Do not erase previous entries. If blocked, still log the blocker.
 
+### 2026-12-01 — Claude (Saad's session) — Section links land on their section (S-35)
+
+- **Issue:** "See it on" in the Design Vault menu (and other `/#section` links such as Meet AURIA) opened the homepage at the hero. The homepage builds its pinned scroll scenes after first paint, which pushed the target down after the browser's own hash jump; html `scroll-padding-top` and section `scroll-margin-top` were also both applied (240px gap).
+- **Fix:** `scroll-reset.tsx` now re-jumps to the hash target at 0/120/400/900/1600 ms while the layout settles, stops as soon as the visitor scrolls or types, and also reacts to later hash changes. Removed the doubled section scroll margin (html scroll padding stays: 120px desktop, 76px phone).
+- **Tests:** new test (menu "See it on" lands with the section top under 140px); full Playwright 91/91 PASS.
+
 ### 2026-12-01 — Claude (Saad's session) — Collections spacing (S-34)
 
 - Chapter titles slid under the sticky header and the closing "Explore the entire Design Vault →" button sat on a cream strip with no top spacing. Chapters now stick at the top with 120px top padding (header clearance) and a shorter image cap; scroll triggers end at "top top". The end is a dark "Looking for something specific?" section with one "See all designs" button.
 - Design Vault category tiles reduced to compact pills (52px round design image, name, count) after Saad asked for no large product images in the intro.
+- Design Vault background: the blurred light layer now spans the whole listing with a sticky 100vh light, so the glow stays behind cards all the way down (was only the top ~1100px).
 - Collections test follows the chapter link by href (sticky chapters overlap while scrolling, which made the click flaky under load).
 - Files: `src/app/collections/page.tsx`, `src/app/catalogue.css`, `src/components/motion/page-motion.tsx`, `src/components/catalogue/catalogue-hero.tsx`, `tests/catalogue.spec.ts`. Tests: full Playwright 90/90 PASS.
 

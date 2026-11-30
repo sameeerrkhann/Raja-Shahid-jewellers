@@ -485,3 +485,13 @@ test("header: the Design Vault menu opens from the keyboard and closes with Esca
   await expect(page).toHaveURL(/category=bangles/);
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
+
+test("links to homepage sections land on that section, not the hero", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/designs");
+  await page.getByRole("button", { name: "Show Design Vault menu" }).click();
+  await page.locator(".vault-menu__panel").getByRole("link", { name: "See it on", exact: true }).click();
+  await expect(page).toHaveURL(/\/#try-on$/);
+  await expect.poll(async () => page.evaluate(() => Math.round(document.getElementById("try-on")!.getBoundingClientRect().top)), { timeout: 8000 }).toBeLessThan(140);
+  await expect(page.getByRole("heading", { name: "See it on." })).toBeInViewport();
+});
