@@ -257,6 +257,15 @@ Definition work can proceed with named assumptions. Authentic catalogue/imagery 
 
 > Every agent MUST add a new entry below for each task. Do not erase previous entries. If blocked, still log the blocker.
 
+### 2026-12-01 — Claude (Saad's session) — Design Vault and header features from live jeweller sites (S-32)
+
+- **Reference:** reviewed hanifjewellers.com (Saad's project doc "Hanif Jewelers") for patterns only: grouped jewellery/collections menu, listing count, product code/karat/weight, "Talk to an Expert", delivery estimate, related items, care/after-sale/policy pages. No design, text, names or images copied.
+- **Header:** Design Vault opens a menu panel (`src/components/layout/vault-menu.tsx`): jewellery categories, the four collections, services (gold rates, See it on, plan a visit, ask about a design) and a Bridal Edit feature card. Hover on mouse, arrow button for keyboard/touch, Escape and outside click close, closes on navigation. Desktop only; mobile menu unchanged.
+- **Design Vault:** "Showing 1–N of M" range beside the result count; Recently viewed row (this browser only, localStorage, up to 8, clearable); design preview now has "Ask about this design" (opens the enquiry form with the design ID and topic filled in), "See it at the showroom" (visit form), and a compact "Estimate the gold value" calculator limited to the design's purity options using the live rate. Weight and price stay "not verified"; nothing is sent (forms remain not connected).
+- **Files:** `vault-menu.tsx`, `site-header.tsx`, `recently-viewed.tsx`, `catalogue-browser.tsx`, `design-preview.tsx`, `gold-rates.tsx` (calculator props), `service-dialogs.tsx` (design prefill), `globals.css`, `catalogue.css`, `tests/catalogue.spec.ts` (+2 tests, preview test updated).
+- **Tests:** tsc, eslint, build PASS; full Playwright 90/90 PASS.
+- **Suggested next (needs Sameer/owner approval, Phase 05):** design detail pages (code, karat, indicative weight, related designs, "Talk to an expert"), saved designs/wishlist, care and after-sale pages, configurable delivery estimate.
+
 ### 2026-11-28 — Claude (Saad's session) — Gold rate: local premium setting (S-31)
 
 - **Finding:** GoldPriceZ gives the international price converted at the bank dollar rate (24K about PKR 377,907/tola on 28 Nov). Pakistan's bazaar rate that day was PKR 398,500 (Google) and PKR 400,000 sell / 397,000 buy at Gold Bank, about 5.4–5.9% higher.
@@ -782,7 +791,7 @@ No customer requirement or journey is missing from the Phase 01 baseline. Remain
 
 ### Active snapshot — Phase 04 verified / STOP before Phase 05
 
-- **Latest (2026-11-28, S-31):** gold rate local premium setting (see S-31); S-30 hero upscale before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
+- **Latest (2026-12-01, S-32):** Design Vault menu, recently viewed, preview enquiry and gold estimate (see S-32); S-31 gold premium before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
 
 - **Last agent:** Codex, sole writer after user confirmation; internal review/QA only, no delegation or independent review.
 - **Completed scope:** Phase04 customer-facing Design Vault.118 publishable files;11 original image-backed SAMPLE designs,14 unpublished drafts; /designs, /collections,4 collection slugs and five read-only API route families. No full product/quotation/admin/AI/voice/gold backend. Preserve all Phase02/03 functionality and prior logs/assets.

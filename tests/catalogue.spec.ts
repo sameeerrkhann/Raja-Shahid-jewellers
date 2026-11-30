@@ -234,7 +234,7 @@ test("collection index and collection-scoped browsing preserve context", async (
   await expect(summary(page)).toHaveText("5 sample designs found");
 });
 
-test("design preview displays sample variant differences without a fake enquiry flow", async ({ page }) => {
+test("design preview displays sample variant differences and sends nothing on its own", async ({ page }) => {
   const methods: string[] = [];
   page.on("request", (request) => methods.push(request.method()));
   await ready(page, "/designs?q=RSJ-D005");
@@ -245,7 +245,9 @@ test("design preview displays sample variant differences without a fake enquiry 
   await expect(dialog.getByText(/18K: In Stock; 22K: Available to Craft/)).toBeVisible();
   await expect(dialog.getByText(/No physical stock, purity, weight or manufacturing feasibility/)).toBeVisible();
   await expect(dialog.getByText("No lead time configured")).toBeVisible();
-  await expect(dialog.locator("form, input, select")).toHaveCount(0);
+  await expect(dialog.locator("form")).toHaveCount(1);
+  await expect(dialog.getByRole("heading", { name: "Estimate the gold value" })).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Ask about this design" })).toHaveAttribute("data-design", "RSJ-D005");
   await page.screenshot({ path: `${screenshots}/design-preview-1440.png` });
   await page.keyboard.press("Escape");
   await expect(opener).toBeFocused();
@@ -441,4 +443,42 @@ test("catalogue local cold-browser transfer and web-vital evidence", async ({ pa
   expect(metrics.transferBytes).toBeLessThanOrEqual(1_500_000);
   expect(metrics.scriptBytes).toBeLessThanOrEqual(250_000);
   expect(metrics.cls).toBeLessThanOrEqual(.1);
+});
+
+test("vault: range, recently viewed, ask about a design and a gold estimate", async ({ page }) => {
+  await ready(page, "/designs?limit=4");
+  await expect(page.locator(".catalogue-showing")).toHaveText("Showing 1–4 of 11");
+  await page.evaluate(() => localStorage.removeItem("rsj:recently-viewed"));
+  await cards(page).first().locator(".design-card__image").click();
+  const preview = page.getByRole("dialog").first();
+  await expect(preview.getByRole("heading", { name: "Estimate the gold value" })).toBeVisible();
+  const code = await cards(page).first().getAttribute("data-design-id");
+  await preview.getByRole("button", { name: "Ask about this design" }).click();
+  const enquiry = page.getByRole("dialog", { name: "Jewellery enquiry" });
+  await expect(enquiry).toBeVisible();
+  await expect(enquiry.getByLabel("Design ID (optional)")).toHaveValue(code!);
+  await expect(enquiry.getByLabel("Enquiry about")).toHaveValue("A design from the Vault");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("region", { name: "Recently viewed" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Recently viewed" }).getByRole("button", { name: new RegExp(code!) })).toBeVisible();
+});
+
+test("header: the Design Vault menu opens from the keyboard and closes with Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/designs");
+  const toggle = page.getByRole("button", { name: "Show Design Vault menu" });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  const categories = page.getByRole("navigation", { name: "Jewellery categories" });
+  await expect(categories.getByRole("link", { name: "Bangles" })).toHaveAttribute("href", "/designs?category=bangles");
+  await expect(page.getByRole("navigation", { name: "Collections" }).getByRole("link", { name: "The Bridal Edit" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).include(".site-header").analyze()).violations).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toBeFocused();
+  await toggle.click();
+  await categories.getByRole("link", { name: "Bangles" }).click();
+  await expect(page).toHaveURL(/category=bangles/);
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });

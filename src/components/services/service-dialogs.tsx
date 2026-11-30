@@ -14,6 +14,7 @@ const clean = (value: FormDataEntryValue | null) => String(value ?? "").trim();
    "appointment"/"enquiry"), so the header, homepage, footer and later pages share one pair of forms. */
 export function ServiceDialogs() {
   const [open, setOpen] = useState<Service | null>(null);
+  const [design, setDesign] = useState("");
   useEffect(() => {
     const onClick = (event: MouseEvent) => {
       const target = (event.target as HTMLElement).closest<HTMLElement>("[data-service], button[data-home-action='appointment'], button[data-home-action='enquiry']");
@@ -22,6 +23,7 @@ export function ServiceDialogs() {
       if (kind !== "visit" && kind !== "enquiry") return;
       event.preventDefault();
       event.stopPropagation();
+      setDesign(target.dataset.design ?? "");
       setOpen(kind);
     };
     document.addEventListener("click", onClick, true);
@@ -29,7 +31,7 @@ export function ServiceDialogs() {
   }, []);
   return <Modal open={open !== null} onClose={() => setOpen(null)} title={open === "visit" ? "Plan a private visit" : "Jewellery enquiry"} className="service-modal">
     {open === "visit" && <VisitForm onDone={() => setOpen(null)} />}
-    {open === "enquiry" && <EnquiryForm onDone={() => setOpen(null)} />}
+    {open === "enquiry" && <EnquiryForm design={design} onDone={() => setOpen(null)} />}
   </Modal>;
 }
 
@@ -122,13 +124,13 @@ function VisitForm({ onDone }: { onDone: () => void }) {
   </form>;
 }
 
-function EnquiryForm({ onDone }: { onDone: () => void }) {
+function EnquiryForm({ design = "", onDone }: { design?: string; onDone: () => void }) {
   const { errors, sent, submit } = useForm(validateEnquiry);
   if (sent) return <Sent kind="enquiry" onDone={onDone} />;
   return <form className="service-form" noValidate onSubmit={submit}>
     <p className="service-lead">Ask about a design, a custom piece, weight and price, or an exchange. The shop answers personally.</p>
-    <Field label="Enquiry about" error={errors.topic}><select name="topic" defaultValue=""><option value="" disabled>Choose one</option>{enquiryTopics.map((item) => <option key={item}>{item}</option>)}</select></Field>
-    <Field label="Design ID (optional)" error={errors.design}><input name="design" placeholder="RSJ-D001" autoCapitalize="characters" /></Field>
+    <Field label="Enquiry about" error={errors.topic}><select name="topic" defaultValue={design ? enquiryTopics[0] : ""}><option value="" disabled>Choose one</option>{enquiryTopics.map((item) => <option key={item}>{item}</option>)}</select></Field>
+    <Field label="Design ID (optional)" error={errors.design}><input name="design" placeholder="RSJ-D001" autoCapitalize="characters" defaultValue={design} /></Field>
     <Field label="Your message" error={errors.message} wide><textarea name="message" rows={4} placeholder="Karat, approximate weight or budget, occasion, the date you need it by" /></Field>
     <Contact errors={errors} />
     <div className="service-actions service-field--wide"><button className="button button--gold" type="submit">Send enquiry</button><span>Not connected yet. Nothing is sent.</span></div>

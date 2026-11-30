@@ -73,23 +73,26 @@ export function GoldRateChip() {
   </Link>;
 }
 
-export function GoldCalculator({ initial = null }: { initial?: GoldRate | null }) {
+/* Value calculator. On /gold-rates it is the full panel; inside a design preview it is a compact
+   "estimate the gold value" form limited to that design's purity options. */
+export function GoldCalculator({ initial = null, karats = [...KARATS], compact = false }: { initial?: GoldRate | null; karats?: Karat[]; compact?: boolean }) {
   const { rate } = useGoldRate(initial);
   const [weight, setWeight] = useState("1");
   const [unit, setUnit] = useState<"tola" | "gram">("tola");
-  const [karat, setKarat] = useState<Karat>(22);
+  const [karat, setKarat] = useState<Karat>(karats.includes(22) ? 22 : karats[0] ?? 22);
   const usable = Boolean(rate && rate.rows.length && rate.status !== "unavailable");
   const value = useMemo(() => {
     const grams = toGrams(Number(weight), unit), row = rate?.rows.find((entry) => entry.karat === karat);
     return row && Number.isFinite(grams) && grams > 0 ? grams * row.perGram : null;
   }, [weight, unit, karat, rate]);
-  return <form className="gold-calc" onSubmit={(event) => event.preventDefault()} aria-labelledby="gold-calc-title">
-    <h2 id="gold-calc-title">Gold value calculator</h2>
-    <p className="gold-calc__lead">Work out the metal value of a weight of gold at the rate shown.</p>
+  const titleId = compact ? "gold-estimate-title" : "gold-calc-title";
+  return <form className={`gold-calc${compact ? " gold-calc--compact" : ""}`} onSubmit={(event) => event.preventDefault()} aria-labelledby={titleId}>
+    {compact ? <h3 id={titleId}>Estimate the gold value</h3> : <h2 id={titleId}>Gold value calculator</h2>}
+    <p className="gold-calc__lead">{compact ? "Enter a weight to see the gold value at today's rate." : "Work out the metal value of a weight of gold at the rate shown."}</p>
     <div className="gold-calc__fields">
       <label>Weight<input type="number" inputMode="decimal" min="0" step="0.01" value={weight} onChange={(event) => setWeight(event.target.value)} disabled={!usable} /></label>
       <label>Unit<select value={unit} onChange={(event) => setUnit(event.target.value as "tola" | "gram")} disabled={!usable}><option value="tola">Tola</option><option value="gram">Gram</option></select></label>
-      <label>Karat<select value={karat} onChange={(event) => setKarat(Number(event.target.value) as Karat)} disabled={!usable}>{KARATS.map((entry) => <option key={entry} value={entry}>{entry}K</option>)}</select></label>
+      <label>Karat<select value={karat} onChange={(event) => setKarat(Number(event.target.value) as Karat)} disabled={!usable}>{karats.map((entry) => <option key={entry} value={entry}>{entry}K</option>)}</select></label>
     </div>
     <p className="gold-calc__result" aria-live="polite">{usable ? (value ? <><span>Estimated metal value</span><strong>{formatPkr(value)}</strong></> : "Enter a weight above zero.") : "The calculator works once a gold rate is available."}</p>
     <p className="gold-calc__fine">Metal value only{rate?.status === "sample" ? ", at sample figures" : ""}. It excludes making charges, stones and wastage, and is not a quotation or a buying price.</p>

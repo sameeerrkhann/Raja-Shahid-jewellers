@@ -10,6 +10,7 @@ import { referenceStudies } from "@/config/preview-studies";
 import { Icon } from "@/components/ui/icon";
 import { Modal } from "@/components/ui/modal";
 import { GoldRateChip } from "@/components/gold/gold-rates";
+import { VaultMenu } from "./vault-menu";
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -34,7 +35,7 @@ export function SiteHeader() {
   return <>
     <header className="site-header" data-tone="dark" data-scrolled={scrolled || undefined}>
       <div className="container header-grid">
-        <nav aria-label="Primary" className="desktop-nav">{primary.map((link) => <Link key={link.href} href={link.href} prefetch={false} aria-current={pathname === link.href || (link.href !== "/" && !link.href.includes("#") && pathname.startsWith(link.href)) ? "page" : undefined}>{link.label}</Link>)}</nav>
+        <nav aria-label="Primary" className="desktop-nav">{primary.map((link) => !isPreview && link.href === "/designs" ? <VaultMenu key={link.href} current={pathname.startsWith("/designs")} /> : <Link key={link.href} href={link.href} prefetch={false} aria-current={pathname === link.href || (link.href !== "/" && !link.href.includes("#") && pathname.startsWith(link.href)) ? "page" : undefined}>{link.label}</Link>)}</nav>
         <button className="icon-button mobile-menu-trigger" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}><Icon name="menu" /></button>
         <Link href="/#top" prefetch={false} className="wordmark"><span>{brand.wordmark}</span><span className="wordmark__sub"><span>JEWELLERS</span></span></Link>
         <div className="header-actions"><GoldRateChip /><a className="header-auria" href={`${isPreview ? brand.previewPath : "/"}#auria`}><Icon name="sparkle" />Meet AURIA</a><button className="icon-button header-search" type="button" aria-label={isPreview ? "Search reference studies" : "Search jewellery designs"} aria-haspopup="dialog" onClick={() => setSearchOpen(true)}><Icon name="search" /></button></div>
