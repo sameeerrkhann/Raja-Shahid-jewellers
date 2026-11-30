@@ -477,6 +477,13 @@ test("header: the Design Vault menu opens from the keyboard and closes with Esca
   await expect(categories.getByRole("link", { name: "Bangles" })).toHaveAttribute("href", "/designs?category=bangles");
   await expect(page.getByRole("navigation", { name: "Collections" }).getByRole("link", { name: "The Bridal Edit" })).toBeVisible();
   expect((await new AxeBuilder({ page }).include(".site-header").analyze()).violations).toEqual([]);
+  const feature = page.locator(".vault-menu__feature img");
+  await expect(feature).toHaveAttribute("src", "/images/menu/bridal.webp");
+  await categories.getByRole("link", { name: "Rings", exact: true }).hover();
+  await expect(feature).toHaveAttribute("src", "/images/menu/rings.webp");
+  await expect(page.locator(".vault-menu__feature")).toContainText("Floral, sculptural and signet rings");
+  await page.getByRole("navigation", { name: "Collections" }).getByRole("link", { name: "Modern Heirlooms" }).focus();
+  await expect(feature).toHaveAttribute("src", "/images/menu/modern-heirlooms.webp");
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();

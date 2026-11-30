@@ -257,6 +257,13 @@ Definition work can proceed with named assumptions. Authentic catalogue/imagery 
 
 > Every agent MUST add a new entry below for each task. Do not erase previous entries. If blocked, still log the blocker.
 
+### 2026-12-01 — Claude (Saad's session) — Design Vault menu picture follows the hovered item (S-36)
+
+- **Request:** in the Design Vault dropdown, hovering a jewellery type, collection or service shows its own picture in the feature card, in the same dark gold style as the Bridal Edit image.
+- **Images:** `public/images/menu/` (960x600 WebP, 11–73 KB): rings, bangles, modern-heirlooms, everyday-poetry are new, generated with Figma AI (Saad approved the credits, file JaJvUtD1ifhtZOX15KQI0O nodes 6:2–6:5); bridal, necklaces, earrings, mens, see-it-on, gold-rates, visit are crops of existing editorial, model and hero-film images. All AI imagery, same disclosure as elsewhere.
+- **Behaviour:** `vault-menu.tsx` keeps a feature state; pointer enter or keyboard focus on any item swaps image, title and caption with a short fade (off with reduced motion). The card links to the hovered item (plain card for the visit/enquiry buttons). Images preload once when the menu first opens.
+- **Tests:** menu test checks bridal default → Rings on hover → Modern Heirlooms on focus; full Playwright 91/91 PASS.
+
 ### 2026-12-01 — Claude (Saad's session) — Section links land on their section (S-35)
 
 - **Issue:** "See it on" in the Design Vault menu (and other `/#section` links such as Meet AURIA) opened the homepage at the hero. The homepage builds its pinned scroll scenes after first paint, which pushed the target down after the browser's own hash jump; html `scroll-padding-top` and section `scroll-margin-top` were also both applied (240px gap).

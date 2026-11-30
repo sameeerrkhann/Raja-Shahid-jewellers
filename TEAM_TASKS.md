@@ -33,6 +33,7 @@
 | S-33 | 2026-12-01 | Design Vault intro with category tiles; blurred vitrine background and frosted cards on listings | Done (in review) | `src/components/catalogue/catalogue-hero.tsx`, `src/app/catalogue.css` |
 | S-34 | 2026-12-01 | Collections spacing: header clearance for chapters, dark closing section | Done (in review) | `src/app/collections/page.tsx`, `src/app/catalogue.css` |
 | S-35 | 2026-12-01 | Section links (/#try-on, /#auria) land on the section after the homepage layout settles | Done (in review) | `src/components/layout/scroll-reset.tsx` |
+| S-36 | 2026-12-01 | Design Vault menu: picture follows the hovered category, collection or service | Done (in review) | `src/components/layout/vault-menu.tsx`, `public/images/menu/` |
 | S-13 | — | Design package step 2: Dual Portal (Women \| Men \| Made to order) with the reference model photos, labelled as reference photography | Next | — |
 | S-14 | — | Design package step 3: the Touchstone (gold streak, four buyer questions) and an illustrative gold-rate panel | Next | — |
 | S-15 | — | Design package step 4: Signature pieces rail and detail drawer (shadcn Sheet), real sample data only | Next | — |

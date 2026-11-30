@@ -7,6 +7,25 @@ import { useEffect, useId, useRef, useState } from "react";
 import { topCategories } from "@/config/catalogue";
 import { sampleCollections } from "@/data/demo/catalogue";
 
+type Feature = { image: string; title: string; caption: string; href?: string };
+const img = (name: string) => `/images/menu/${name}.webp`;
+const categoryFeature: Record<string, Omit<Feature, "href">> = {
+  bridal: { image: img("bridal"), title: "Bridal", caption: "Sets, collars and layered haars" },
+  rings: { image: img("rings"), title: "Rings", caption: "Floral, sculptural and signet rings" },
+  bangles: { image: img("bangles"), title: "Bangles", caption: "Karas, cuffs and bangle pairs" },
+  necklaces: { image: img("necklaces"), title: "Necklaces", caption: "Pendants, chains and haars" },
+  earrings: { image: img("earrings"), title: "Earrings", caption: "Jhumkas, hoops and drops" },
+  mens: { image: img("mens"), title: "Men’s Jewellery", caption: "Signets, karas and chains" },
+};
+const collectionImage: Record<string, string> = { "the-bridal-edit": img("bridal"), "modern-heirlooms": img("modern-heirlooms"), "everyday-poetry": img("everyday-poetry"), "heritage-forms": img("necklaces") };
+const defaultFeature: Feature = { image: img("bridal"), title: "The Bridal Edit", caption: "Ceremonial sets for the big day", href: "/collections/the-bridal-edit" };
+const services: Record<"gold" | "seeIt" | "visit" | "ask", Feature> = {
+  gold: { image: img("gold-rates"), title: "Gold rates today", caption: "Live 24K and 22K rates by tola", href: "/gold-rates" },
+  seeIt: { image: img("see-it-on"), title: "See it on", caption: "How each piece sits when worn", href: "/#try-on" },
+  visit: { image: img("visit"), title: "Plan a private visit", caption: "See the pieces in person" },
+  ask: { image: img("earrings"), title: "Ask about a design", caption: "Price, weight or a custom piece" },
+};
+
 /* Design Vault in the header opens a panel: categories, collections and services in one place, the way large
    jewellery houses organise their menus. Hover opens it on a mouse; the small arrow button opens it from the
    keyboard or on touch. Escape, a click outside, or moving to another page closes it. */
@@ -19,6 +38,15 @@ export function VaultMenu({ current }: { current: boolean }) {
   const panelId = useId();
   const root = useRef<HTMLDivElement>(null), toggle = useRef<HTMLButtonElement>(null);
   const timer = useRef(0);
+  // The picture on the right follows whatever the visitor points at or tabs to in the menu.
+  const [feature, setFeature] = useState<Feature>(defaultFeature);
+  const show = (next: Feature) => ({ onPointerEnter: () => setFeature(next), onFocus: () => setFeature(next) });
+  const preloaded = useRef(false);
+  useEffect(() => {
+    if (!open || preloaded.current) return;
+    preloaded.current = true;
+    [...Object.values(categoryFeature).map((item) => item.image), ...Object.values(collectionImage), ...Object.values(services).map((item) => item.image)].forEach((src) => { const image = new Image(); image.src = src; });
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -46,24 +74,26 @@ export function VaultMenu({ current }: { current: boolean }) {
       <div className="vault-menu__inner">
         <nav aria-label="Jewellery categories" className="vault-menu__col">
           <p className="vault-menu__title">Jewellery</p>
-          {topCategories.map((category) => <Link key={category.slug} href={`/designs?category=${category.slug}`} prefetch={false} onClick={close}>{category.label}</Link>)}
-          <Link className="vault-menu__all" href="/designs" prefetch={false} onClick={close}>All designs</Link>
+          {topCategories.map((category) => { const href = `/designs?category=${category.slug}`; const base = categoryFeature[category.slug]; return <Link key={category.slug} href={href} prefetch={false} onClick={close} {...(base ? show({ ...base, href }) : {})}>{category.label}</Link>; })}
+          <Link className="vault-menu__all" href="/designs" prefetch={false} onClick={close} {...show({ ...defaultFeature, title: "All designs", caption: "Every design in the Vault", href: "/designs" })}>All designs</Link>
         </nav>
         <nav aria-label="Collections" className="vault-menu__col">
           <p className="vault-menu__title">Collections</p>
-          {sampleCollections.map((collection) => <Link key={collection.slug} href={`/collections/${collection.slug}`} prefetch={false} onClick={close}>{collection.title}</Link>)}
+          {sampleCollections.map((collection) => { const href = `/collections/${collection.slug}`; return <Link key={collection.slug} href={href} prefetch={false} onClick={close} {...show({ image: collectionImage[collection.slug] ?? defaultFeature.image, title: collection.title, caption: collection.subtitle, href })}>{collection.title}</Link>; })}
         </nav>
         <div className="vault-menu__col">
           <p className="vault-menu__title">Services</p>
-          <Link href="/gold-rates" prefetch={false} onClick={close}>Gold rates today</Link>
-          <Link href="/#try-on" prefetch={false} onClick={close}>See it on</Link>
-          <button type="button" data-service="visit" onClick={close}>Plan a private visit</button>
-          <button type="button" data-service="enquiry" onClick={close}>Ask about a design</button>
+          <Link href="/gold-rates" prefetch={false} onClick={close} {...show(services.gold)}>Gold rates today</Link>
+          <Link href="/#try-on" prefetch={false} onClick={close} {...show(services.seeIt)}>See it on</Link>
+          <button type="button" data-service="visit" onClick={close} {...show(services.visit)}>Plan a private visit</button>
+          <button type="button" data-service="enquiry" onClick={close} {...show(services.ask)}>Ask about a design</button>
         </div>
-        <Link className="vault-menu__feature" href="/collections/the-bridal-edit" prefetch={false} onClick={close}>
-          <img src="/images/editorial/bridal-set.webp" alt="" loading="lazy" />
-          <span>The Bridal Edit<small>Ceremonial sets for the big day</small></span>
-        </Link>
+        {(() => {
+          const body = <><img key={feature.image} src={feature.image} alt="" /><span key={feature.title}>{feature.title}<small>{feature.caption}</small></span></>;
+          return feature.href
+            ? <Link className="vault-menu__feature" href={feature.href} prefetch={false} onClick={close}>{body}</Link>
+            : <div className="vault-menu__feature" aria-hidden="true">{body}</div>;
+        })()}
       </div>
     </div>
   </div>;

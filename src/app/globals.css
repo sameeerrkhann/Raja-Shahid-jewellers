@@ -366,3 +366,8 @@ html[data-reduce-motion="true"] .product-card__image:hover img, html[data-reduce
 .vault-menu__feature small { font-family: var(--font-sans, inherit); font-size: 12px; color: var(--color-dark-muted); }
 .vault-menu__feature:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .vault-menu__panel { animation: none; } }
+.vault-menu__feature img { animation: vault-feature-in .5s var(--ease-editorial) both; }
+.vault-menu__feature span { animation: vault-feature-text .45s var(--ease-editorial) both; }
+@keyframes vault-feature-in { from { opacity: .2; transform: scale(1.04); } to { opacity: 1; transform: none; } }
+@keyframes vault-feature-text { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .vault-menu__feature img, .vault-menu__feature span { animation: none; } }
