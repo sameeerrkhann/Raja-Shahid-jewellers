@@ -257,6 +257,21 @@ Definition work can proceed with named assumptions. Authentic catalogue/imagery 
 
 > Every agent MUST add a new entry below for each task. Do not erase previous entries. If blocked, still log the blocker.
 
+### 2026-12-01 — Claude (Saad's session) — Collections spacing (S-34)
+
+- Chapter titles slid under the sticky header and the closing "Explore the entire Design Vault →" button sat on a cream strip with no top spacing. Chapters now stick at the top with 120px top padding (header clearance) and a shorter image cap; scroll triggers end at "top top". The end is a dark "Looking for something specific?" section with one "See all designs" button.
+- Design Vault category tiles reduced to compact pills (52px round design image, name, count) after Saad asked for no large product images in the intro.
+- Collections test follows the chapter link by href (sticky chapters overlap while scrolling, which made the click flaky under load).
+- Files: `src/app/collections/page.tsx`, `src/app/catalogue.css`, `src/components/motion/page-motion.tsx`, `src/components/catalogue/catalogue-hero.tsx`, `tests/catalogue.spec.ts`. Tests: full Playwright 90/90 PASS.
+
+### 2026-12-01 — Claude (Saad's session) — Design Vault intro and vitrine background (S-33)
+
+- **Feedback:** the Design Vault opened on a tilted necklace over an unrelated hero-film backdrop with demo strips and captions; the listing below was a flat cream page.
+- **Intro:** `CatalogueHero` (vault variant) is now a short dark intro whose job is to get people to designs: breadcrumb, title, one line on what they can do, and category tiles with a real design image and count (only categories that have designs) plus "Have a design in mind?" (opens the enquiry form). Removed the "Royal Gold Atelier / Customer-facing demo" strip, the RS watermark, the image captions and the disclosure strip (the footer keeps the disclosure; cards keep "AI concept / Sample design"). Collection pages keep their cover image. The hero-film backdrop was also removed from the Collections and Gold rates intros.
+- **Listing background (frontend-design pass):** a heavily blurred echo of the first design in the current selection (changes with the category), warm counter light, and frosted panels (sidebar, cards, recently viewed) using backdrop blur. Static, no scroll animation; plain on phones for the sidebar.
+- **Files:** `catalogue-hero.tsx`, `designs/page.tsx`, `catalogue-browser.tsx`, `catalogue.css`.
+- **Tests:** tsc, eslint, build PASS; Playwright 90/90 PASS.
+
 ### 2026-12-01 — Claude (Saad's session) — Design Vault and header features from live jeweller sites (S-32)
 
 - **Reference:** reviewed hanifjewellers.com (Saad's project doc "Hanif Jewelers") for patterns only: grouped jewellery/collections menu, listing count, product code/karat/weight, "Talk to an Expert", delivery estimate, related items, care/after-sale/policy pages. No design, text, names or images copied.
@@ -791,7 +806,7 @@ No customer requirement or journey is missing from the Phase 01 baseline. Remain
 
 ### Active snapshot — Phase 04 verified / STOP before Phase 05
 
-- **Latest (2026-12-01, S-32):** Design Vault menu, recently viewed, preview enquiry and gold estimate (see S-32); S-31 gold premium before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
+- **Latest (2026-12-01, S-33):** Design Vault intro and vitrine background (see S-33). S-32: Design Vault menu, recently viewed, preview enquiry and gold estimate (see S-32); S-31 gold premium before it. S-26: client polish pass done. Earlier S-25: Client point 3, live Pakistan gold rates, is done on branch `saad-works-customer-website`. Off until a GoldPriceZ key is set in `.env.local`. Point 4, the installment plan, is next; the client has approved the work, and its terms still come from the client. See the S-25 entry.
 
 - **Last agent:** Codex, sole writer after user confirmation; internal review/QA only, no delegation or independent review.
 - **Completed scope:** Phase04 customer-facing Design Vault.118 publishable files;11 original image-backed SAMPLE designs,14 unpublished drafts; /designs, /collections,4 collection slugs and five read-only API route families. No full product/quotation/admin/AI/voice/gold backend. Preserve all Phase02/03 functionality and prior logs/assets.

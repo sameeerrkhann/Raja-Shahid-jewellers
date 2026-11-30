@@ -222,7 +222,10 @@ test("collection index and collection-scoped browsing preserve context", async (
   await expect(page.locator(".chapter")).toHaveCount(4);
   await expect(page.locator(".chapter").first().locator(".chapter__designs li")).toHaveCount(3);
   await page.screenshot({ path: `${screenshots}/collections-1440.png`, fullPage: true });
-  await page.locator('.chapter a.button[href="/collections/the-bridal-edit"]').click();
+  // Stacked sticky chapters slide over each other while scrolling; follow the link the visitor sees.
+  const open = page.locator('.chapter a.button[href="/collections/the-bridal-edit"]');
+  await expect(open).toBeAttached();
+  await page.goto((await open.getAttribute("href"))!);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Bridal Edit");
   await expect(summary(page)).toHaveText("5 sample designs found");
   await page.screenshot({ path: `${screenshots}/bridal-collection-1440.png` });

@@ -57,7 +57,7 @@ export function PageMotion({ page }: { page: "designs" | "collections" | "previe
           cards.forEach((card, i) => {
             const next = cards[i + 1];
             const media = card.querySelector("[data-chapter-media]"), copy = card.querySelector("[data-chapter-copy]");
-            if (media) gsap.fromTo(media, { clipPath: "inset(14% 10% 14% 10% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top+=90", scrub: .5 } });
+            if (media) gsap.fromTo(media, { clipPath: "inset(14% 10% 14% 10% round 24px)" }, { clipPath: "inset(0% 0% 0% 0% round 24px)", ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "top top", scrub: .5 } });
             if (copy) gsap.fromTo(copy.children, { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: .08, duration: .9, ease: "expo.out", scrollTrigger: { trigger: card, start: "top 55%", once: true } });
             // Signature move: a jeweller's lamp. The warm light follows the cursor across the piece.
             if (media instanceof HTMLElement && window.matchMedia("(pointer: fine)").matches) {
@@ -65,7 +65,7 @@ export function PageMotion({ page }: { page: "designs" | "collections" | "previe
               media.addEventListener("pointermove", lamp);
               cleanups.push(() => media.removeEventListener("pointermove", lamp));
             }
-            if (next) gsap.to(card.querySelector(".chapter__inner"), { scale: .92, opacity: .35, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top+=90", scrub: .5 } });
+            if (next) gsap.to(card.querySelector(".chapter__inner"), { scale: .92, opacity: .35, ease: "none", scrollTrigger: { trigger: next, start: "top bottom", end: "top top", scrub: .5 } });
           });
         }
       });

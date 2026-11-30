@@ -230,7 +230,7 @@
 
 /* ── Inner-page design pass (S-24): the hero becomes the vault stage, in the homepage film's charcoal and gold. */
 .catalogue-hero--vault, .collections-index-heading--vault { position:relative; isolation:isolate; color:var(--color-ivory); background:radial-gradient(70% 90% at 78% 40%, rgb(201 162 83 / 16%), transparent 60%), #0e0b0a; overflow:clip; }
-.catalogue-hero--vault::before, .collections-index-heading--vault::before { content:""; position:absolute; inset:0; z-index:-1; background:url("/images/hero/vault/r190.webp") 82% 40% / cover no-repeat; opacity:.38; -webkit-mask:linear-gradient(90deg, transparent 12%, #000 62%); mask:linear-gradient(90deg, transparent 12%, #000 62%); }
+.collections-index-heading--vault::before { content: none; }
 .catalogue-hero--vault::after, .collections-index-heading--vault::after { content:""; position:absolute; inset:auto 0 0; z-index:-1; height:40%; background:linear-gradient(transparent, #0e0b0a); }
 .catalogue-hero--vault h1, .collections-index-heading--vault h1 { color:var(--color-ivory); }
 .catalogue-hero--vault h1 em, .collections-index-heading--vault h1 em { color:var(--color-champagne, #e8d5a6); }
@@ -256,10 +256,10 @@
 .is-runway .vault-collection-card { flex:0 0 min(34vw, 460px); }
 
 /* Collections as stacked chapters */
-.collections-chapters { background: #0e0b0a; padding-bottom: 40px; }
-.chapter { position: sticky; top: 76px; min-height: calc(100vh - 76px); display: grid; align-items: center; padding: 28px max(24px, calc((100% - 1280px) / 2)); background: #0e0b0a; color: var(--color-ivory); }
+.collections-chapters { background: #0e0b0a; padding-bottom: 24px; }
+.chapter { position: sticky; top: 0; min-height: 100vh; display: grid; align-items: center; padding: 120px max(32px, calc((100% - 1280px) / 2)) 56px; background: #0e0b0a; color: var(--color-ivory); }
 .chapter__inner { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; transform-origin: 50% 20%; }
-.chapter__media { position: relative; aspect-ratio: 4 / 5; max-height: calc(100vh - 140px); width: 100%; overflow: hidden; border-radius: 24px; background: #1a1410; box-shadow: 0 40px 90px rgb(0 0 0 / 50%); }
+.chapter__media { position: relative; aspect-ratio: 4 / 5; max-height: calc(100vh - 200px); width: 100%; overflow: hidden; border-radius: 24px; background: #1a1410; box-shadow: 0 40px 90px rgb(0 0 0 / 50%); }
 .chapter__media .design-media { position: absolute; inset: 0; aspect-ratio: auto; height: 100%; }
 .chapter__media .design-media img { object-fit: cover; }
 .chapter--burgundy .chapter__media { box-shadow: 0 40px 90px rgb(0 0 0 / 50%), 0 0 0 1px rgb(197 161 91 / 35%); }
@@ -275,6 +275,7 @@
 .chapter__foot span { font-size: 13px; color: var(--color-dark-muted); }
 @media (max-width: 860px) {
   .chapter { position: relative; top: 0; min-height: 0; padding-block: 36px; }
+  .collections-end { padding-block: 56px 72px; }
   .chapter__inner { grid-template-columns: 1fr; gap: 24px; }
   .chapter__media { aspect-ratio: 4 / 4.4; max-height: none; }
   .chapter__designs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -308,3 +309,51 @@
 .gold-calc--compact .gold-calc__result { margin-top: 16px; padding: 14px 16px; border-radius: 0; background: rgb(201 162 83 / 14%); color: var(--text); }
 .gold-calc--compact .gold-calc__result strong { font-size: 24px; color: var(--text); }
 .gold-calc--compact :is(input, select):disabled { opacity: 1; background: #f4efe6; color: var(--muted); }
+
+/* Design Vault intro: title, one line, and category tiles with real design images */
+.catalogue-hero--intro { padding-block: 44px 56px; color: var(--color-ivory); background: radial-gradient(60% 120% at 85% 0%, rgb(201 162 83 / 14%), transparent 60%), #0e0b0a; }
+.vault-intro nav { display: flex; gap: 10px; font-size: 13px; color: rgb(246 241 232 / 70%); }
+.vault-intro nav a { color: rgb(246 241 232 / 80%); text-decoration: underline; text-underline-offset: 3px; }
+.vault-intro__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin: 26px 0 34px; }
+.vault-intro h1 { margin: 0; font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1; color: var(--color-ivory); }
+.vault-intro__head p { max-width: 52ch; margin: 0; font-size: 15px; line-height: 1.7; color: var(--color-dark-muted); }
+.vault-tiles { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; }
+.vault-tile { display: flex; align-items: center; gap: 12px; min-width: 200px; padding: 8px 18px 8px 8px; border-radius: 999px; border: 1px solid rgb(232 213 166 / 18%); background: rgb(255 255 255 / 4%); color: var(--color-ivory); font: inherit; text-align: left; cursor: pointer; transition: border-color .3s, background .3s; }
+.vault-tile:hover { border-color: var(--color-gold); background: rgb(201 162 83 / 10%); }
+.vault-tile .design-media { position: relative; flex: 0 0 52px; width: 52px; height: 52px; aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
+.vault-tile .design-media img { width: 100%; height: 100%; object-fit: cover; }
+.vault-tile > span { display: grid; gap: 1px; font-family: var(--font-editorial), Georgia, serif; font-size: 19px; line-height: 1.15; }
+.vault-tile small { font-family: var(--font-sans, inherit); font-size: 12px; color: var(--color-dark-muted); }
+.vault-tile--custom { padding-left: 22px; min-height: 70px; border-style: dashed; }
+.vault-tile:focus-visible { outline: 2px solid var(--color-champagne); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .vault-intro__head { grid-template-columns: 1fr; gap: 14px; margin: 18px 0 24px; }
+  .vault-tiles { gap: 10px; }
+  .vault-tile { min-width: 0; flex: 1 1 calc(50% - 10px); }
+  .vault-tile > span { font-size: 17px; }
+}
+
+/* Listing as a jeweller's vitrine: a heavily blurred echo of the design on show, warm counter light, and
+   frosted panels so the glow reads softly through cards and filters. Static: it only changes with the selection. */
+.catalogue-browse { position: relative; isolation: isolate; }
+.catalogue-ambient { position: absolute; z-index: -1; top: 0; left: calc(50% - 50vw); width: 100vw; height: min(1100px, 120vh); overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(#000 35%, transparent); mask-image: linear-gradient(#000 35%, transparent); }
+.catalogue-ambient::after { content: ""; position: absolute; inset: 0; background:
+  radial-gradient(40% 50% at 12% 18%, rgb(255 226 160 / 45%), transparent 70%),
+  radial-gradient(35% 45% at 88% 30%, rgb(214 165 85 / 30%), transparent 70%); }
+.catalogue-ambient img { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(80px) saturate(1.25); opacity: .38; animation: ambient-in 1.2s var(--ease-luxe) both; }
+@keyframes ambient-in { from { opacity: 0; } to { opacity: .38; } }
+.catalogue-sidebar { padding: 18px 16px 18px 18px; border-radius: 18px; background: rgb(255 251 244 / 55%); -webkit-backdrop-filter: blur(16px) saturate(1.1); backdrop-filter: blur(16px) saturate(1.1); border: 1px solid rgb(255 255 255 / 55%); box-shadow: 0 20px 50px rgb(122 90 30 / 8%); }
+.design-card { border-radius: 18px; padding: 10px 10px 18px; background: rgb(255 251 244 / 50%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid rgb(255 255 255 / 50%); transition: background .5s var(--ease-luxe), box-shadow .5s var(--ease-luxe); }
+.design-card:hover { background: rgb(255 251 244 / 78%); box-shadow: 0 24px 60px rgb(122 90 30 / 14%); }
+.design-card__image { border-radius: 12px; overflow: hidden; }
+.design-card__details { padding: 18px 8px 0; }
+.recently-viewed { padding: 18px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 18px; background: rgb(255 251 244 / 45%); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+@media (prefers-reduced-motion: reduce) { .catalogue-ambient img { animation: none; } }
+@media (max-width: 860px) { .catalogue-sidebar { padding: 0; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; } .catalogue-ambient img { filter: blur(60px) saturate(1.2); } }
+
+/* Collections end: one clear next step, on the same dark ground as the chapters */
+.collections-end { background: #0e0b0a; color: var(--color-ivory); padding-block: 72px 96px; border-top: 1px solid rgb(232 213 166 / 12%); }
+.collections-end__inner { display: grid; justify-items: center; gap: 14px; text-align: center; }
+.collections-end h2 { margin: 0; font-family: var(--font-editorial), Georgia, serif; font-weight: 400; font-size: clamp(2rem, 3.4vw, 3rem); color: var(--color-ivory); }
+.collections-end p { margin: 0 0 12px; font-size: 15px; color: var(--color-dark-muted); }

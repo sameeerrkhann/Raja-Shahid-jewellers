@@ -30,6 +30,8 @@
 | S-30 | 2026-11-28 | Hero frames AI-upscaled (Real-ESRGAN + detail transfer), 1600px desktop and 720px phone | Done (in review) | `public/images/hero/vault/` |
 | S-31 | 2026-11-28 | Gold rate: shop-set local premium over the international price, labelled "Live estimate" | Done (in review) | `src/lib/server/gold-rate.ts`, `src/components/gold/gold-rates.tsx` |
 | S-32 | 2026-12-01 | Header Design Vault menu; Vault range, recently viewed, ask-about-design and gold estimate in preview | Done (in review) | `src/components/layout/vault-menu.tsx`, `src/components/catalogue/` |
+| S-33 | 2026-12-01 | Design Vault intro with category tiles; blurred vitrine background and frosted cards on listings | Done (in review) | `src/components/catalogue/catalogue-hero.tsx`, `src/app/catalogue.css` |
+| S-34 | 2026-12-01 | Collections spacing: header clearance for chapters, dark closing section | Done (in review) | `src/app/collections/page.tsx`, `src/app/catalogue.css` |
 | S-13 | — | Design package step 2: Dual Portal (Women \| Men \| Made to order) with the reference model photos, labelled as reference photography | Next | — |
 | S-14 | — | Design package step 3: the Touchstone (gold streak, four buyer questions) and an illustrative gold-rate panel | Next | — |
 | S-15 | — | Design package step 4: Signature pieces rail and detail drawer (shadcn Sheet), real sample data only | Next | — |
